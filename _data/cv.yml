@@ -1,12 +1,12 @@
 cv:
   name: Danial Gharaie Amirabadi
-  label: PharmD Candidate · Computational Drug Discovery · Bioinformatics
+  label: PharmD · Computational Drug Discovery · Bioinformatics
   email: danialgharaie@gmail.com
   summary: I use this site as a research notebook for molecular docking, virtual screening, fungal Hsp90, machine learning, and unfinished ideas.
 
   sections:
     Education:
-      - institution: PharmD Candidate
+      - institution: PharmD
         area: Pharmacy
         studyType: PharmD
         start_date: 2020
