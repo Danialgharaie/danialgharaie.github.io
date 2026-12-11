@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: journal-entry
+description: Is it worse to assume too much shared bias or too little?
 title: "The Price of a Wrong Prior"
 date: 2026-07-05
 category: notebook

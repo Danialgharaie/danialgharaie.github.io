@@ -1,0 +1,49 @@
+---
+layout: journal
+---
+<section class="index">
+  {% if page.documents -%}
+    <a class="back" href="{{ '/notebook/' | relative_url }}">← Notebook</a>
+  {%- endif %}
+  <h1>
+    {% if page.title %}{{ page.title | escape }}{% else %}{{ page.date | date: '%Y' }}{% endif %}
+  </h1>
+  {% if page.documents %}
+    {% include notes.liquid notes=page.documents %}
+  {% elsif page.url == '/notebook/' %}
+    {% include notes.liquid notes=site.posts %}
+  {% elsif page.url == '/projects/' %}
+    {% assign projects = site.projects | sort: 'importance' %}
+    {% for project in projects %}
+      <a class="note" href="{{ project.url | relative_url }}">
+        <div>
+          <div class="stamp">{{ project.category }}</div>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+        </div>
+        {% include symbol.liquid name="right" %}
+      </a>
+    {% endfor %}
+  {% elsif page.url == '/publications/' %}
+    {% bibliography %}
+  {% elsif page.url == '/cv/' %}
+    {% assign cv = site.data.cv.cv %}
+    <div class="prose">
+      <h2>{{ cv.name }}</h2>
+      <p>{{ cv.label }}</p>
+      <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
+      <h2>Experience</h2>
+      <p>Research Associate at <a href="https://neurosnap.ai/">Neurosnap</a></p>
+      <h2>Education</h2>
+      {% for degree in cv.sections.Education %}
+        <p>{{ degree.studyType }} · {{ degree.start_date }}–{{ degree.end_date }}</p>
+      {% endfor %}
+      <h2>Skills</h2>
+      {% for skill in cv.sections.Skills %}
+        <p>{{ skill.keywords }}</p>
+      {% endfor %}
+      <a href="{{ '/publications/' | relative_url }}">Publications →</a>
+    </div>
+  {% endif %}
+  {{ content }}
+</section>

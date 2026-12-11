@@ -1,0 +1,11 @@
+{% for note in include.notes limit: include.limit %}
+  <a class="note" href="{{ note.url | relative_url }}">
+    {% if note.art %}<img src="{{ '/assets/journal/' | append: note.art | append: '.png' | relative_url }}" alt="">{% endif %}
+    <div>
+      {% include stamp.liquid note=note %}
+      <h3>{{ note.title }}</h3>
+      <p>{{ note.description }}</p>
+    </div>
+    {% include symbol.liquid name="right" %}
+  </a>
+{% endfor %}

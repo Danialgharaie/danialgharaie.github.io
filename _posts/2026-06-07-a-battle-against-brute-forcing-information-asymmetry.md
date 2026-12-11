@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: journal-entry
+description: What gets lost when we turn several docking scores into one?
 title: "A Battle Against Brute Forcing Information Asymmetry"
 date: 2026-06-07
 category: notebook

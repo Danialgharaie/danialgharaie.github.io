@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: journal-entry
 title: DSSP-Pre
 description: A small C utility for preparing predicted protein structures for DSSP compatibility.
 importance: 2

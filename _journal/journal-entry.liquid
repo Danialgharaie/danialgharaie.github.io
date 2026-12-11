@@ -1,0 +1,33 @@
+---
+layout: journal
+---
+<article class="reader">
+  {% if page.collection == 'posts' %}
+    <a class="back" href="{{ '/notebook/' | relative_url }}">← Notebook</a>
+    <h1>{{ page.title }}</h1>
+    {% include stamp.liquid note=page %}
+  {% else %}
+    <a class="back" href="{{ '/projects/' | relative_url }}">← Projects</a>
+    <h1>{{ page.title }}</h1>
+    <div class="stamp">{{ page.category }}</div>
+  {% endif %}
+  <div class="prose">{{ content }}</div>
+  {% if page.github and page.category != 'Private' %}
+    <a class="action" href="{{ page.github }}">View on GitHub {% include symbol.liquid name="external" %}</a>
+  {% endif %}
+  {% if page.tags.size > 0 %}
+    <div class="tags">
+      {% for tag in page.tags -%}
+        <a href="{{ tag | slugify | prepend: '/notebook/tag/' | append: '/' | relative_url }}">#{{ tag }}</a>
+      {%- endfor %}
+    </div>
+  {% endif %}
+  <div class="adjacent">
+    {% if page.previous -%}
+      <a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>
+    {%- endif %}
+    {% if page.next -%}
+      <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>
+    {%- endif %}
+  </div>
+</article>

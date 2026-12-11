@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: journal-entry
 title: Candidock
 description: A private-stage molecular docking and virtual screening project focused on consensus scoring, uncertainty, and candidate prioritization.
 importance: 1

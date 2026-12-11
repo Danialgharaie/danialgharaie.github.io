@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: journal-entry
+description: When is one precise measurement worth more than several cheap ones?
 title: "The Price of Precision"
 date: 2026-06-23
 category: notebook

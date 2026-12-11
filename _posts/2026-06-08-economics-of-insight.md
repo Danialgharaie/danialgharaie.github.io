@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: journal-entry
+description: When is it worth leaving a familiar field to explore a new one?
 title: "The Economics of Insight"
 date: 2026-06-08
 category: notebook

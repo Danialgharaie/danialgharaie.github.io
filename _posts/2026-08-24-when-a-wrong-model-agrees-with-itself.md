@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: journal-entry
+description: What if one bad assumption decides what we measure and how much we trust it?
 title: "When a Wrong Model Agrees With Itself"
 date: 2026-08-24
 category: notebook

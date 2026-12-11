@@ -1,0 +1,6 @@
+- name: Myoglobin
+  pdb: 1MBN
+- name: Ubiquitin
+  pdb: 1UBQ
+- name: Green fluorescent protein
+  pdb: 1EMA

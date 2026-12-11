@@ -1,8 +1,8 @@
 ---
-layout: default
+layout: journal
 title: GitHub
 permalink: /github/
-nav: true
+nav: false
 nav_order: 5
 ---
 

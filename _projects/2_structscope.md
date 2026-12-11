@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: journal-entry
 title: structscope
 description: Rust-native structural bioinformatics toolkit for parsing protein structures, graph-native representations, feature extraction, and analytical outputs.
 importance: 1

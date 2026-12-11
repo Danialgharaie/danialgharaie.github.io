@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: journal-entry
+description: What should a screening pipeline remember about the candidates it rejected?
 title: "Memoryless and Memory-Enabled Decision Systems"
 date: 2026-06-09
 category: notebook

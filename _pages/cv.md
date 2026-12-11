@@ -1,10 +1,6 @@
 ---
-layout: cv
+layout: journal-index
 permalink: /cv/
 title: CV
-cv_pdf: /assets/pdf/example_pdf.pdf # you can also use external links here
-cv_format: rendercv # options: rendercv, jsonresume
-description: Curriculum Vitae of Danial Gharaie Amirabadi.
-toc:
-  sidebar: left
+description: Curriculum vitae of Danial Gharaie Amirabadi.
 ---

@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: journal-entry
 title: Kluster
 description: Structural clustering implementation for AlphaFold-predicted protein-family analysis.
 importance: 3

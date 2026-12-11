@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: journal-entry
 title: Prot2Prop
 description: Structure-aware fine-tuning of protein language models for joint prediction of multiple developability properties from protein structure inputs.
 importance: 4

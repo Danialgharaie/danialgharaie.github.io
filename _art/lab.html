@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notebook illustration lab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 880px;
+        color: var(--foreground);
+        font: 14px/1.4 var(--font-sans, system-ui, sans-serif);
+      }
+      button,
+      input,
+      select,
+      a {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      a {
+        cursor: pointer;
+      }
+      input,
+      select,
+      form button,
+      a {
+        border: 1px solid var(--border, #bbb);
+        background: transparent;
+        min-width: 0;
+        padding: 9px 11px;
+        border-radius: var(--radius, 3px);
+      }
+      input {
+        width: 100%;
+        flex: 1;
+      }
+      button:hover,
+      select:hover,
+      a:hover {
+        background: var(--secondary, #ddd);
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--ring, blue);
+        outline-offset: 1px;
+      }
+      form,
+      header,
+      .summary {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      header {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.03em;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      select {
+        font-size: 13px;
+        max-width: 48%;
+        padding: 5px 8px;
+      }
+      option {
+        background: var(--background, white);
+      }
+      #families,
+      .stages {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 18px 0;
+      }
+      #families button {
+        padding: 0;
+        background: none;
+        border: 0;
+        text-align: left;
+        position: relative;
+        display: block;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        image-rendering: pixelated;
+      }
+      #families button[aria-pressed="true"] canvas {
+        outline: 3px solid #3653ff;
+        outline-offset: -3px;
+      }
+      #families button[aria-pressed="true"]::after {
+        content: "✓";
+        position: absolute;
+        right: 0;
+        top: 0;
+        text-align: center;
+        color: white;
+        background: #3653ff;
+        font-size: 14px;
+        width: 24px;
+        line-height: 24px;
+      }
+      #families button:hover canvas {
+        outline: 2px solid #3653ff;
+        outline-offset: -2px;
+      }
+      #families button span,
+      figcaption {
+        display: block;
+        font: 500 12px/1.4 var(--font-mono, monospace);
+        margin-top: 6px;
+      }
+      #families button span {
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      small {
+        font-size: 11px;
+        color: var(--muted-foreground, #777);
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .summary {
+        justify-content: space-between;
+        border-top: 1px solid var(--border, #bbb);
+        padding-top: 14px;
+        margin-top: 22px;
+      }
+      p {
+        color: var(--muted-foreground, #666);
+        font-size: 14px;
+        margin-top: 7px;
+        max-width: 70ch;
+      }
+      .stages {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin: 12px 0 0;
+      }
+      figure {
+        margin: 0;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        font-size: 12px;
+        padding: 6px 9px;
+        white-space: nowrap;
+      }
+      #generate {
+        color: var(--primary-foreground, white);
+        background: var(--primary, #293fff);
+        border: 1px solid var(--primary, #293fff);
+      }
+      @media (max-width: 520px) {
+        #families,
+        .stages {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        h2 {
+          font-size: 16px;
+        }
+        select {
+          max-width: 44%;
+        }
+        form {
+          flex-wrap: wrap;
+        }
+        form input {
+          flex-basis: 100%;
+        }
+        header h2 {
+          font-size: 15px;
+        }
+        form button {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h2>Notebook illustration lab</h2>
+      <select aria-label="Load an essay title">
+        <option value="">Load an essay</option>
+      </select>
+    </header>
+    <form>
+      <input type="text" aria-label="Title or seed" placeholder="Enter a title or seed" required />
+      <button id="generate">Generate</button>
+      <button type="button" id="shuffle">Shuffle</button>
+    </form>
+    <div id="families" aria-label="Six interpretations of the same seed"></div>
+    <section>
+      <div class="summary">
+        <h3 aria-live="polite"></h3>
+        <a id="download" title="Save the selected family at 1440 × 1008 pixels" download="notebook.png">Save PNG ↓</a>
+      </div>
+      <p></p>
+      <div class="stages"></div>
+    </section>
+    <script src="voxel.js"></script>
+    <script>
+      const titles = [
+        "When a Wrong Model Agrees With Itself",
+        "The Price of a Wrong Prior",
+        "The Price of Precision",
+        "Pricing Uncertainty Under a Budget",
+        "Memoryless and Memory-Enabled Decision Systems",
+        "The Economics of Insight",
+        "A Battle Against Brute Forcing Information Asymmetry",
+      ];
+      const $ = (s) => document.querySelector(s);
+      const rules = {
+        canopy: "Start with the trunk and main limbs. Fork each branch twice, then grow clusters of leaves only at the tips.",
+        city: "Set the skyline on a grid. Bridge neighboring towers below their shorter roof, then place windows and antennas.",
+        valley: "Carve a winding channel between terraces. Add a waterfall at the edge, grow trees on dry ground and scatter ripples.",
+        orbit: "Form a striped sphere. Sweep rings around a tilted plane with a gap above the surface, then place moons beyond the rings.",
+        mineral: "Start with one tapered prism. Grow smaller crystals outward at different angles and scatter fragments around the base.",
+        lattice: "Build eight corners from smaller cubes. Fill selected edges, connect the layers and suspend a core in the middle.",
+      };
+      let seed, automatic;
+      const field = $("input"),
+        select = $("select"),
+        families = $("#families"),
+        stages = $(".stages");
+      for (const t of titles) select.add(new Option(t, t));
+      function canvasFor(frame, label) {
+        const canvas = document.createElement("canvas");
+        canvas.width = frame.width;
+        canvas.height = frame.height;
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", label);
+        canvas.getContext("2d").putImageData(new ImageData(frame.data, frame.width, frame.height), 0, 0);
+        return canvas;
+      }
+      function choose(name) {
+        for (const b of families.children) b.setAttribute("aria-pressed", b.value === name);
+        $("h3").textContent = name[0].toUpperCase() + name.slice(1) + " in four passes";
+        $("p").textContent = rules[name];
+        stages.replaceChildren();
+        ["01 Form", "02 Growth", "03 Detail", "04 Light"].forEach((label, i) => {
+          const f = document.createElement("figure"),
+            caption = document.createElement("figcaption");
+          caption.textContent = label;
+          const c = canvasFor(JournalArt.render(seed, name, i + 1), name + " " + label);
+          f.append(c, caption);
+          stages.append(f);
+          if (i === 3) {
+            const out = document.createElement("canvas");
+            out.width = c.width * 6;
+            out.height = c.height * 6;
+            const ctx = out.getContext("2d");
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(c, 0, 0, out.width, out.height);
+            $("#download").href = out.toDataURL();
+            $("#download").download = name + "-" + seed.slice(0, 40).replace(/[^a-z0-9]+/gi, "-") + ".png";
+          }
+        });
+      }
+      function generate(title) {
+        seed = field.value = title;
+        select.value = "";
+        families.replaceChildren();
+        // Existing examples keep their place. Other titles preview the next post.
+        const index = titles.indexOf(seed);
+        const history = titles.slice(index + 1).reverse();
+        const family = JournalArt.planFamilies([...history, seed].map((title) => [title])).at(-1);
+        automatic = JournalArt.render(seed, family);
+        for (const name of Object.keys(rules)) {
+          const b = document.createElement("button"),
+            span = document.createElement("span");
+          b.value = name;
+          const selected = name === automatic.name;
+          span.innerHTML = name + (selected ? " <small>· auto</small>" : "");
+          b.append(canvasFor(selected ? automatic : JournalArt.render(seed, name), name), span);
+          b.onclick = () => choose(name);
+          families.append(b);
+        }
+        choose(automatic.name);
+      }
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        generate(field.value);
+      };
+      $("#shuffle").onclick = () => generate("Seed " + Math.floor(Math.random() * 1000000));
+      select.onchange = () => {
+        if (select.value) generate(select.value);
+      };
+      generate(titles[0]);
+    </script>
+  </body>
+</html>

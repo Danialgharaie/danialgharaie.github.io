@@ -1,0 +1,86 @@
+---
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {% unless page.url == '/' %}{{ page.title | default: 'Notebook' | escape }} · {% endunless %}
+      {{ site.title }}
+    </title>
+    <meta name="description" content="{{ page.description | default: site.description | strip | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+    {% feed_meta %}
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('journal-theme') || 'light';
+      } catch {}
+    </script>
+    <link rel="preload" href="{{ '/assets/journal/fonts/jersey-10.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/journal/style.css' | relative_url }}">
+    <script defer src="{{ '/assets/journal/site.js' | relative_url }}"></script>
+    {% if page.collection == 'posts' %}{% al_math_scripts %}{% endif %}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead wrap">
+      <a class="logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">DGA<span>.</span></a>
+      <nav id="nav" aria-label="Main">
+        {% assign links = site.pages | where: 'nav', true | sort: 'nav_order' %}
+        {% for link in links %}
+          <a
+            href="{{ link.url | relative_url }}"
+            {% if page.url == link.url %}
+              aria-current="page"
+            {% elsif link.url != '/' and page.url contains link.url %}
+              aria-current="location"
+            {% endif %}
+          >
+            {{ link.title }}
+          </a>
+        {% endfor %}
+      </nav>
+      <div class="utilities">
+        <button id="search" aria-label="Search site" aria-haspopup="dialog" title="Search (Ctrl or ⌘ K)">
+          {% include symbol.liquid name="search" %}
+        </button>
+        <button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+          {% include symbol.liquid name="moon" -%}
+          {%- include symbol.liquid name="sun" %}
+        </button>
+        <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">{% include symbol.liquid name="menu" %}</button>
+      </div>
+    </header>
+    <main id="main" class="wrap">{{ content }}</main>
+    <footer class="wrap">
+      <span
+        >© {{ site.time | date: '%Y' }}
+        {{ site.title -}}
+      </span>
+      <a href="{{ '/cv/' | relative_url }}">CV</a>
+      <a href="mailto:{{ site.data.socials.email }}">Email</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </footer>
+    <dialog aria-label="Search site">
+      <form method="dialog">
+        {% include symbol.liquid name="search" %}
+        <input type="search" aria-label="Search site" placeholder="Search notes, projects, papers…" autofocus>
+        <button aria-label="Close search">{% include symbol.liquid name="close" %}</button>
+      </form>
+      <div class="results">
+        {% for item in site.posts %}
+          <a href="{{ item.url | relative_url }}" data-keywords="{{ item.tags | join: ' ' }} {{ item.description | escape }}"
+            ><small>Note</small>{{ item.title -}}
+          </a>
+        {% endfor %}
+        {% for item in site.projects %}
+          <a href="{{ item.url | relative_url }}" data-keywords="{{ item.description | escape }}"><small>Project</small>{{ item.title }}</a>
+        {% endfor %}
+        {% bibliography --template journal-result %}
+        <p role="status" hidden>No matches. Try another term.</p>
+      </div>
+    </dialog>
+  </body>
+</html>

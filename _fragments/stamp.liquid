@@ -1,0 +1,4 @@
+<div class="stamp">
+  <time datetime="{{ include.note.date | date_to_xmlschema }}">{{ include.note.date | date: '%b %d, %Y' }}</time>
+  {{ include.note.content | strip_html | number_of_words | divided_by: 200 | plus: 1 }} min read
+</div>

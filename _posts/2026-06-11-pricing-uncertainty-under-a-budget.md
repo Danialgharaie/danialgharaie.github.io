@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: journal-entry
+description: How much of a fixed budget should we spend on compounds the models disagree about?
 title: "Pricing Uncertainty Under a Budget"
 date: 2026-06-11
 category: notebook

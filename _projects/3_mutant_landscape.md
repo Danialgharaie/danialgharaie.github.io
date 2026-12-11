@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: journal-entry
 title: Mutant Landscape
 description: A protein language model workflow for exploring mutation landscapes in protein sequences.
 importance: 2

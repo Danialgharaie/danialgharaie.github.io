@@ -1,0 +1,53 @@
+---
+layout: journal
+---
+<section class="hero">
+  <div class="intro">
+    <h1>
+      {{ site.first_name }}
+      {{ site.middle_name -}}
+      <br>
+      {{ site.last_name -}}
+      <span class="cursor" aria-hidden="true"></span>
+    </h1>
+    {{ content }}
+    <div class="social">
+      <a href="https://github.com/{{ site.data.socials.github_username }}">{% include symbol.liquid name="github" %}GitHub</a>
+      <a href="mailto:{{ site.data.socials.email }}">{% include symbol.liquid name="email" %}Email</a>
+      <a href="{{ '/feed.xml' | relative_url }}">{% include symbol.liquid name="rss" %}RSS</a>
+    </div>
+  </div>
+  <div class="plates" role="group" aria-label="Protein illustrations">
+    <div aria-live="polite">
+      {% for figure in site.data.figures %}
+        <figure
+          {% unless forloop.first %}
+            hidden
+          {% endunless %}
+        >
+          <div class="plot">
+            <img
+              src="{{ '/assets/journal/' | append: figure.pdb | append: '.png' | relative_url }}"
+              alt="Pixel art ribbon diagram of {{ figure.name }}"
+            >
+          </div>
+          <figcaption>
+            <span>Fig. 0{{ forloop.index }}</span> {{ figure.name }}
+            <a href="https://www.rcsb.org/structure/{{ figure.pdb }}">[{{ figure.pdb }}]</a>
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+    <div class="plate-controls">
+      <button aria-label="Previous protein">{% include symbol.liquid name="right" %}</button>
+      <button aria-label="Next protein">{% include symbol.liquid name="right" %}</button>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="section-heading">
+    <h2>Latest notes</h2>
+    <a href="{{ '/notebook/' | relative_url }}">View notebook {% include symbol.liquid name="right" %}</a>
+  </div>
+  {% include notes.liquid notes=site.posts limit=3 %}
+</section>

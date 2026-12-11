@@ -2,7 +2,7 @@ cv:
   name: Danial Gharaie Amirabadi
   label: PharmD · Computational Drug Discovery · Bioinformatics
   email: danialgharaie@gmail.com
-  summary: I use this site as a research notebook for molecular docking, virtual screening, fungal Hsp90, machine learning, and unfinished ideas.
+  summary: I use this site as a research notebook for molecular docking, virtual screening, machine learning, and unfinished ideas.
 
   sections:
     Education:
@@ -14,4 +14,4 @@ cv:
 
     Skills:
       - name: Computational Drug Discovery
-        keywords: Molecular Docking, Virtual Screening, Fungal Hsp90, Machine Learning, Bioinformatics
+        keywords: Molecular Docking, Virtual Screening, Machine Learning, Bioinformatics

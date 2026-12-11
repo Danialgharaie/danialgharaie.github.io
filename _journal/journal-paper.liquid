@@ -1,0 +1,24 @@
+---
+---
+<article id="{{ entry.key }}" class="paper">
+  <div class="stamp">{{ entry.journal }}</div>
+  <h3>
+    <a href="{{ entry.url }}">
+      {{- entry.title }}
+      {% include symbol.liquid name="external" -%}
+    </a>
+  </h3>
+  <p>
+    {% for author in entry.author_array -%}
+      {{- author.first }}
+      {{ author.last -}}
+      {%- unless forloop.last %}, {% endunless -%}
+    {%- endfor %}
+  </p>
+  {% if entry.pdf -%}
+    <a href="{{ entry.pdf }}">PDF</a>
+  {%- endif %}
+  {% if entry.code -%}
+    <a href="{{ entry.code }}">Code</a>
+  {%- endif %}
+</article>
